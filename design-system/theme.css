@@ -1,0 +1,13 @@
+/* Shared base styles for every page. Page-specific rules stay in each page. */
+body { font-family: 'Inter', system-ui, sans-serif; background-color: #FAF7F2; }
+
+/* Small uppercase labels keep the typewriter face; headings use the serif. */
+.uppercase, .text-caption, .text-label-caps { font-family: 'Courier Prime', monospace; }
+h1, h2, h3, .text-headline-xl, .text-headline-lg, .text-headline-md { font-family: 'Source Serif 4', Georgia, serif; }
+
+.material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48; vertical-align: middle; }
+.folder-tab { clip-path: polygon(0% 0%, 80% 0%, 100% 100%, 0% 100%); }
+
+/* Cards: flat, thin rule, quiet hover. */
+.surface-card { transition: border-color .2s ease; }
+.surface-card:hover { border-color: #C4533A; }
