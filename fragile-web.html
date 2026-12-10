@@ -6,90 +6,23 @@
   <title>The Fragile Web: Stablecoin Dependencies — MarceloReFi</title>
   <meta name="description" content="Analysis of stablecoin dependencies and systemic risk in Optimism's DeFi ecosystem through Mento, Sonne, and Velodrome protocols." />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="research.css"/>
-  <script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          "paper-cream": "#FAF7F2",
-          "deep-ink": "#1A1A1A",
-          "warm-amber": "#E8A838",
-          "terracotta": "#C4533A",
-          "olive-drab": "#6B7C3F",
-          "primary": "#805600",
-          "primary-container": "#e8a838",
-          "tertiary-container": "#a8bb77",
-          "surface-container": "#f0ede9",
-          "surface-container-low": "#f6f3ee",
-          "surface-container-high": "#ebe8e3",
-          "surface-container-highest": "#e5e2dd",
-          "on-surface": "#1c1c19",
-          "on-surface-variant": "#504535",
-          "outline-variant": "#d5c4af",
-          "outline": "#837563",
-          "surface-dim": "#dcdad5",
-          "secondary": "#a43c25",
-          "secondary-container": "#fd7e61",
-          "tertiary": "#54642a",
-          "error": "#ba1a1a"
-        },
-        spacing: {
-          "stroke-weight": "3px",
-          "gutter": "24px",
-          "base": "8px",
-          "margin-desktop": "64px",
-          "margin-mobile": "20px",
-          "container-max": "1120px",
-          "shadow-offset-sm": "4px",
-          "shadow-offset-lg": "8px"
-        },
-        borderWidth: {
-          "stroke-weight": "3px"
-        },
-        fontFamily: {
-          "headline-xl": ["Courier Prime"],
-          "headline-lg": ["Courier Prime"],
-          "headline-md": ["Courier Prime"],
-          "body-lg": ["Courier Prime"],
-          "body-md": ["Courier Prime"],
-          "label-caps": ["Courier Prime"],
-          "caption": ["Courier Prime"]
-        },
-        fontSize: {
-          "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-          "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
-          "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
-          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-          "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-          "label-caps": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
-          "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}]
-        }
-      }
-    }
-  }
-  </script>
-  <style>
-    body { font-family: 'Courier Prime', monospace; background-color: #FAF7F2; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; vertical-align: middle; }
-    .neobrutalist-shadow { box-shadow: 8px 8px 0px 0px #1A1A1A; }
-    .neobrutalist-shadow:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0px 0px #1A1A1A; }
-  </style>
+  <script src="design-system/theme.js"></script>
+  <link rel="stylesheet" href="design-system/theme.css"/>
 </head>
 <body class="bg-paper-cream text-deep-ink">
 
   <!-- Nav -->
-  <nav class="w-full sticky top-0 z-50 bg-paper-cream border-b-stroke-weight border-deep-ink shadow-[8px_8px_0px_0px_#1A1A1A]">
+  <nav class="w-full sticky top-0 z-50 bg-paper-cream border-b-stroke-weight border-deep-ink">
     <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base max-w-[1120px] mx-auto h-20">
-      <a href="index.html" class="text-headline-md font-bold uppercase tracking-tighter text-deep-ink">MARCELO SILVA</a>
+      <a href="index.html" class="text-headline-md font-bold uppercase tracking-tight text-deep-ink">MARCELO SILVA</a>
       <div class="hidden md:flex gap-gutter items-center flex-nowrap">
-        <a href="articles.html" class="text-body-md font-bold text-deep-ink hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all text-terracotta underline decoration-4 underline-offset-8" data-i18n="nav-archive">Archive</a>
-        <a href="projects.html" class="text-body-md font-bold text-deep-ink hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all" data-i18n="nav-projects">Projects</a>
-        <a href="impact.html" class="text-body-md font-bold text-deep-ink hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all" data-i18n="nav-impact">Impact</a>
-        <a href="about.html" class="text-body-md font-bold text-deep-ink hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all" data-i18n="nav-about">About</a>
+        <a href="articles.html" class="text-body-md font-bold text-deep-ink hover:text-terracotta transition-all text-terracotta underline decoration-2 underline-offset-8" data-i18n="nav-archive">Archive</a>
+        <a href="projects.html" class="text-body-md font-bold text-deep-ink hover:text-terracotta transition-all" data-i18n="nav-projects">Projects</a>
+        <a href="impact.html" class="text-body-md font-bold text-deep-ink hover:text-terracotta transition-all" data-i18n="nav-impact">Impact</a>
+        <a href="about.html" class="text-body-md font-bold text-deep-ink hover:text-terracotta transition-all" data-i18n="nav-about">About</a>
         <div class="flex gap-1 flex-nowrap shrink-0" id="lang-switcher">
           <button onclick="applyLang('pt')" data-lang="pt" class="lang-btn px-2 py-1 font-bold text-caption uppercase tracking-widest border-stroke-weight border-deep-ink hover:bg-warm-amber transition-all">PT</button>
           <button onclick="applyLang('en')" data-lang="en" class="lang-btn px-2 py-1 font-bold text-caption uppercase tracking-widest border-stroke-weight border-deep-ink hover:bg-warm-amber transition-all">EN</button>
@@ -97,7 +30,7 @@
           <button onclick="applyLang('zh')" data-lang="zh" class="lang-btn px-2 py-1 font-bold text-caption uppercase tracking-widest border-stroke-weight border-deep-ink hover:bg-warm-amber transition-all">中文</button>
           <button onclick="applyLang('ja')" data-lang="ja" class="lang-btn px-2 py-1 font-bold text-caption uppercase tracking-widest border-stroke-weight border-deep-ink hover:bg-warm-amber transition-all">日本語</button>
         </div>
-        <a href="mailto:marcelo@refaz.xyz" class="bg-warm-amber px-6 py-2 border-stroke-weight border-deep-ink shadow-[4px_4px_0px_0px_#1A1A1A] font-bold active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all" data-i18n="nav-connect">Connect</a>
+        <a href="mailto:marcelo@refaz.xyz" class="bg-warm-amber px-6 py-2 border-stroke-weight border-deep-ink font-bold transition-all" data-i18n="nav-connect">Connect</a>
       </div>
       <button id="mobile-menu-btn" class="md:hidden text-deep-ink">
         <span class="material-symbols-outlined text-4xl">menu</span>
